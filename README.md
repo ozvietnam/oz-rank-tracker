@@ -1,6 +1,8 @@
 # OZ Rank Tracker v3.0
 
-**Theo doi tu khoa SEO cho thutucxuatnhapkhau.com**
+**Độc quyền theo dõi từ khóa `SEO` cho `thutucxuatnhapkhau.com` (Chốt chiến lược CEO `07/12/2026`)**
+
+> **Ranh giới tài nguyên bắt buộc:** `100%` hạn mức quét `SerpAPI` và bảng từ khóa trong `oz-rank-tracker` (`TARGET_DOMAIN = 'thutucxuatnhapkhau.com'`) chỉ phục vụ mũi nhọn `SEO`/`GEO` **`thutucxuatnhapkhau.com`**. **KHÔNG nạp từ khóa của `uythacnhapkhau.com`** (trang `uythacnhapkhau.com` tập trung trình diễn Công nghệ & Hệ thống Phần mềm Ủy thác, không đua từ khóa SEO đại trà).
 
 Dashboard quan ly rank keywords — React + Vite, deploy tren Vercel (static + serverless functions),
 co dong bo cloud, lich su rank, auto-check theo lich va canh bao Telegram.
