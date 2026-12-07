@@ -1,10 +1,10 @@
 // Pure helpers shared across the UI. No React, no side effects.
-// ADR-0006 (07/12/2026): Doc quyen 100% nguon luc SEO/GEO cho thutucxuatnhapkhau.com (90 tu khoa / 8 cum).
+// ADR-0006 (07/12/2026, v3.2): Doc quyen 100% nguon luc SEO/GEO cho thutucxuatnhapkhau.com (200 tu khoa / 8 cum).
 
 export const TARGET_DOMAIN = 'thutucxuatnhapkhau.com';
 
 export const CLUSTERS = {
-  "all": "Tất Cả (90 từ khóa / 8 cụm)",
+  "all": "Tất Cả (200 từ khóa / 8 cụm)",
   "cap-cuu-hai-quan": "Cấp cứu Hải quan & Dịch vụ trọn gói",
   "may-moc-day-chuyen": "Máy móc, Dây chuyền & Máy cũ (QĐ 18)",
   "dien-pin-nang-luong": "Thiết bị Điện, Pin Lithium & Năng lượng",
@@ -735,6 +735,886 @@ export const SEED_KEYWORDS = [
     "targetRank": 5,
     "cluster": "chinh-sach-moi-2027",
     "isNew": true
+  },
+  {
+    "slug": "trung-tam-thu-tuc-nhap-khau-may-moc-day-chuyen",
+    "name": "thủ tục nhập khẩu máy móc nhà xưởng",
+    "url": "https://thutucxuatnhapkhau.com/trung-tam-thu-tuc-nhap-khau-may-moc-day-chuyen/",
+    "targetRank": 3,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": true
+  },
+  {
+    "slug": "trung-tam-thu-tuc-nhap-khau-thiet-bi-dien-pin-lithium",
+    "name": "thủ tục nhập khẩu thiết bị điện công nghiệp",
+    "url": "https://thutucxuatnhapkhau.com/trung-tam-thu-tuc-nhap-khau-thiet-bi-dien-pin-lithium/",
+    "targetRank": 3,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": true
+  },
+  {
+    "slug": "trung-tam-thu-tuc-nhap-khau-thiet-bi-y-te-my-pham",
+    "name": "thủ tục nhập khẩu thiết bị y tế mỹ phẩm",
+    "url": "https://thutucxuatnhapkhau.com/trung-tam-thu-tuc-nhap-khau-thiet-bi-y-te-my-pham/",
+    "targetRank": 3,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": true
+  },
+  {
+    "slug": "trung-tam-khai-bao-hoa-chat-tien-chat-son-keo",
+    "name": "khai báo hóa chất tiền chất",
+    "url": "https://thutucxuatnhapkhau.com/trung-tam-khai-bao-hoa-chat-tien-chat-son-keo/",
+    "targetRank": 3,
+    "cluster": "hoa-chat-son-keo",
+    "isNew": true
+  },
+  {
+    "slug": "trung-tam-thu-tuc-nhap-khau-vat-lieu-xay-dung-pccc-noi-that",
+    "name": "thủ tục nhập khẩu vật liệu xây dựng",
+    "url": "https://thutucxuatnhapkhau.com/trung-tam-thu-tuc-nhap-khau-vat-lieu-xay-dung-pccc-noi-that/",
+    "targetRank": 3,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": true
+  },
+  {
+    "slug": "trung-tam-nhap-khau-hang-cong-nghe-xu-huong-moi-trung-quoc",
+    "name": "nhập khẩu hàng công nghệ",
+    "url": "https://thutucxuatnhapkhau.com/trung-tam-nhap-khau-hang-cong-nghe-xu-huong-moi-trung-quoc/",
+    "targetRank": 3,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": true
+  },
+  {
+    "slug": "kiem-tra-chuyen-nganh-bo-y-te",
+    "name": "Kiểm tra chuyên ngành Bộ Y tế",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-chuyen-nganh-bo-y-te/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": false
+  },
+  {
+    "slug": "kiem-tra-chuyen-nganh-bo-cong-thuong",
+    "name": "Kiểm tra chuyên ngành Bộ Công Thương",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-chuyen-nganh-bo-cong-thuong/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": false
+  },
+  {
+    "slug": "kiem-tra-chuyen-nganh-bo-nong-nghiep-moi-truong",
+    "name": "Kiểm tra chuyên ngành Bộ Nông nghiệp và Môi trường",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-chuyen-nganh-bo-nong-nghiep-moi-truong/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": false
+  },
+  {
+    "slug": "kiem-tra-chuyen-nganh-bo-khoa-hoc-cong-nghe",
+    "name": "Kiểm tra chuyên ngành Bộ Khoa học và Công nghệ",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-chuyen-nganh-bo-khoa-hoc-cong-nghe/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": false
+  },
+  {
+    "slug": "kiem-tra-chuyen-nganh-hang-nhap-khau",
+    "name": "Kiểm tra chuyên ngành hàng nhập khẩu",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-chuyen-nganh-hang-nhap-khau/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": false
+  },
+  {
+    "slug": "kiem-tra-chuyen-nganh-bo-xay-dung",
+    "name": "Kiểm tra chuyên ngành Bộ Xây dựng",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-chuyen-nganh-bo-xay-dung/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": false
+  },
+  {
+    "slug": "kiem-tra-chuyen-nganh-bo-cong-an-noi-vu-quoc-phong",
+    "name": "Kiểm tra chuyên ngành Bộ Công an, Bộ Nội vụ, Bộ Quốc phòng",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-chuyen-nganh-bo-cong-an-noi-vu-quoc-phong/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-hang-trung-quoc-2026",
+    "name": "thủ tục nhập khẩu hàng Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-hang-trung-quoc-2026/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": false
+  },
+  {
+    "slug": "khieu-nai-ton-that-hang-hoa-van-chuyen",
+    "name": "khiếu nại tổn thất hàng hóa vận chuyển",
+    "url": "https://thutucxuatnhapkhau.com/khieu-nai-ton-that-hang-hoa-van-chuyen/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": false
+  },
+  {
+    "slug": "phan-luong-to-khai-hai-quan-la-gi",
+    "name": "phân luồng tờ khai hải quan là gì",
+    "url": "https://thutucxuatnhapkhau.com/phan-luong-to-khai-hai-quan-la-gi/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-may-bom-be-tong-chay-dau",
+    "name": "nhập khẩu máy bơm bê tông chạy dầu",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-may-bom-be-tong-chay-dau/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-giap-bao-ve-pin-o-to-dien",
+    "name": "nhập khẩu giáp bảo vệ pin ô tô điện",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-giap-bao-ve-pin-o-to-dien/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-may-trat-tuong-tu-dong",
+    "name": "Nhập khẩu máy trát tường tự động từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-may-trat-tuong-tu-dong/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-may-do-tuong-nf-th201",
+    "name": "Nhập khẩu máy dò tường NF-TH201 từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-may-do-tuong-nf-th201/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-may-xoa-nen-cam-tay",
+    "name": "Nhập khẩu máy xoa nền cầm tay từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-may-xoa-nen-cam-tay/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-ngoi-pin-mat-troi-bipv",
+    "name": "Nhập khẩu ngói pin mặt trời BIPV từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-ngoi-pin-mat-troi-bipv/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-bo-tam-tai-giuong",
+    "name": "Nhập khẩu bộ tắm tại giường cho người nằm liệt từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-bo-tam-tai-giuong/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-film-dan-kinh-3d",
+    "name": "Nhập khẩu film dán kính 3D chống nhìn trộm từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-film-dan-kinh-3d/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-may-loc-dau-thai-cong-nghiep",
+    "name": "Nhập khẩu máy lọc dầu thải công nghiệp từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-may-loc-dau-thai-cong-nghiep/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-xe-day-tu-giu-nhiet-inox",
+    "name": "Nhập khẩu xe đẩy tủ giữ nhiệt inox từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-xe-day-tu-giu-nhiet-inox/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "nhap-khau-may-lam-sach-laser",
+    "name": "Nhập khẩu máy làm sạch bằng laser từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-may-lam-sach-laser/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-bao-bi-nhua-pet",
+    "name": "thủ tục nhập khẩu bao bì nhựa PET",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-bao-bi-nhua-pet/",
+    "targetRank": 5,
+    "cluster": "hoa-chat-son-keo",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-in-nhiet-ma-vach",
+    "name": "thủ tục nhập khẩu máy in nhiệt mã vạch",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-in-nhiet-ma-vach/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thiet-bi-bep-nha-hang",
+    "name": "thủ tục nhập khẩu thiết bị bếp nhà hàng",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thiet-bi-bep-nha-hang/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-giat-cong-nghiep",
+    "name": "thủ tục nhập khẩu máy giặt công nghiệp",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-giat-cong-nghiep/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-khoa-cua-thong-minh",
+    "name": "thủ tục nhập khẩu khóa cửa thông minh",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-khoa-cua-thong-minh/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-pin-luu-tru-nang-luong-mat-troi",
+    "name": "thủ tục nhập khẩu pin lưu trữ năng lượng mặt trời",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-pin-luu-tru-nang-luong-mat-troi/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thuc-pham-dong-lanh",
+    "name": "thủ tục nhập khẩu thực phẩm đông lạnh",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thuc-pham-dong-lanh/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-den-trang-tri",
+    "name": "thủ tục nhập khẩu đèn trang trí",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-den-trang-tri/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-gang-tay-y-te",
+    "name": "thủ tục nhập khẩu găng tay y tế",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-gang-tay-y-te/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-bot-mi-moi-nhat-2026-2",
+    "name": "thủ tục nhập khẩu bột mì",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-bot-mi-moi-nhat-2026-2/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "dich-vu-sourcing-agent-trung-quoc",
+    "name": "dịch vụ sourcing agent Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/dich-vu-sourcing-agent-trung-quoc/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-phu-tung-xe-may-trung-quoc",
+    "name": "thủ tục nhập khẩu phụ tùng xe máy Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phu-tung-xe-may-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-mo-cong-nghiep-chiu-nhiet",
+    "name": "mỡ công nghiệp chịu nhiệt",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-mo-cong-nghiep-chiu-nhiet/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-giat-2026",
+    "name": "thủ tục nhập khẩu máy giặt",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-giat-2026/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-hut-bui-gia-dinh-trung-quoc",
+    "name": "thủ tục nhập khẩu máy hút bụi gia đình Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-hut-bui-gia-dinh-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-quan-ao-trung-quoc-2026",
+    "name": "thủ tục nhập khẩu quần áo Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-quan-ao-trung-quoc-2026/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-tham-trai-san",
+    "name": "thủ tục nhập khẩu thảm trải sàn",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-tham-trai-san/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-tinh-xach-tay-2026",
+    "name": "thủ tục nhập khẩu máy tính xách tay",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-tinh-xach-tay-2026/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-my-pham",
+    "name": "thủ tục nhập khẩu mỹ phẩm",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-my-pham/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-gach-men-trung-quoc",
+    "name": "thủ tục nhập khẩu gạch men Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-gach-men-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-quat-dien-gia-dinh-trung-quoc",
+    "name": "thủ tục nhập khẩu quạt điện gia đình Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-quat-dien-gia-dinh-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-noi-com-dien-trung-quoc",
+    "name": "thủ tục nhập khẩu nồi cơm điện Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-noi-com-dien-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-tui-xach-trung-quoc-ban-si",
+    "name": "thủ tục nhập khẩu túi xách Trung Quốc bán sỉ",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-tui-xach-trung-quoc-ban-si/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-lo-vi-song-trung-quoc",
+    "name": "thủ tục nhập khẩu lò vi sóng Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-lo-vi-song-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-router-wifi-tu-trung-quoc",
+    "name": "thủ tục nhập khẩu router WiFi từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-router-wifi-tu-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-xe-dap-dien-trung-quoc",
+    "name": "thủ tục nhập khẩu xe đạp điện Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-xe-dap-dien-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-vai-voc-tu-trung-quoc",
+    "name": "thủ tục nhập khẩu vải vóc từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-vai-voc-tu-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-phat-dien",
+    "name": "thủ tục nhập khẩu máy phát điện",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-phat-dien/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-han-cong-nghiep-trung-quoc",
+    "name": "thủ tục nhập khẩu máy hàn công nghiệp Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-han-cong-nghiep-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thiet-bi-dien-tu-trung-quoc-2026",
+    "name": "thủ tục nhập khẩu thiết bị điện tử Trung Quốc 2026",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thiet-bi-dien-tu-trung-quoc-2026/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-quan-ao-trung-quoc-ban-si",
+    "name": "thủ tục nhập khẩu quần áo Trung Quốc bán sỉ",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-quan-ao-trung-quoc-ban-si/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-giay-dep-trung-quoc-2026",
+    "name": "thủ tục nhập khẩu giày dép Trung Quốc 2026",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-giay-dep-trung-quoc-2026/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-phu-tung-o-to-tu-trung-quoc",
+    "name": "thủ tục nhập khẩu phụ tùng ô tô từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phu-tung-o-to-tu-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-phan-mem",
+    "name": "thủ tục nhập khẩu phần mềm",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phan-mem/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-tinh",
+    "name": "thủ tục nhập khẩu máy tính",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-tinh/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-loa-bluetooth-trung-quoc",
+    "name": "thủ tục nhập khẩu loa Bluetooth Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-loa-bluetooth-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-binh-nong-lanh-trung-quoc",
+    "name": "thủ tục nhập khẩu bình nóng lạnh Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-binh-nong-lanh-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-giay-dep-tu-trung-quoc",
+    "name": "thủ tục nhập khẩu giày dép từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-giay-dep-tu-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-man-hinh-led-trung-quoc",
+    "name": "thủ tục nhập khẩu màn hình LED Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-man-hinh-led-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-tai-nghe-bluetooth-2026",
+    "name": "thủ tục nhập khẩu tai nghe Bluetooth",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-tai-nghe-bluetooth-2026/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-pin-lithium-trung-quoc",
+    "name": "thủ tục nhập khẩu pin lithium Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-pin-lithium-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-hang-det-may-tu-trung-quoc-2026",
+    "name": "thủ tục nhập khẩu hàng dệt may từ Trung Quốc 2026",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-hang-det-may-tu-trung-quoc-2026/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-vanh-lop-o-to-trung-quoc",
+    "name": "thủ tục nhập khẩu vành lốp ô tô Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-vanh-lop-o-to-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-cap-sac-xe-dien",
+    "name": "thủ tục nhập khẩu cáp sạc xe điện",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-cap-sac-xe-dien/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-phu-lieu-may-mac-trung-quoc",
+    "name": "thủ tục nhập khẩu phụ liệu may mặc Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phu-lieu-may-mac-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-nhom-dinh-hinh",
+    "name": "thủ tục nhập khẩu nhôm định hình",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-nhom-dinh-hinh/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-vai-may-mac",
+    "name": "Thủ tục nhập khẩu vải may mặc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-vai-may-mac/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-sat-thep",
+    "name": "thủ tục nhập khẩu sắt thép",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-sat-thep/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-tai-nghe-khong-day-trung-quoc",
+    "name": "thủ tục nhập khẩu tai nghe không dây Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-tai-nghe-khong-day-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-bien-ap-trung-quoc-2026",
+    "name": "thủ tục nhập khẩu máy biến áp Trung Quốc 2026",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-bien-ap-trung-quoc-2026/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-loc-nuoc-trung-quoc",
+    "name": "thủ tục nhập khẩu máy lọc nước Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-loc-nuoc-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-tinh-dau-moi-nhat",
+    "name": "thủ tục nhập khẩu tinh dầu",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-tinh-dau-moi-nhat/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-dap-kim-loai",
+    "name": "thủ tục nhập khẩu máy dập kim loại",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-dap-kim-loai/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-camera-an-ninh-trung-quoc",
+    "name": "thủ tục nhập khẩu camera an ninh Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-camera-an-ninh-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-do-noi-that-go",
+    "name": "thủ tục nhập khẩu đồ nội thất gỗ",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-do-noi-that-go/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-cat-laser",
+    "name": "thủ tục nhập khẩu máy cắt laser",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-cat-laser/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-o-to",
+    "name": "nhập khẩu ô tô",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-o-to/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thuc-an-cho-thu-cung",
+    "name": "thức ăn cho thú cưng",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thuc-an-cho-thu-cung/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-do-choi-thong-minh",
+    "name": "thủ tục nhập khẩu đồ chơi thông minh",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-do-choi-thong-minh/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-xet-nghiem-nam-2023",
+    "name": "thủ tục nhập khẩu máy xét nghiệm y tế",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-xet-nghiem-nam-2023/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-cua-nhom-kinh-tu-trung-quoc",
+    "name": "thủ tục nhập khẩu cửa nhôm kính từ Trung Quốc",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-cua-nhom-kinh-tu-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-nuoc-ngot-dong-chai",
+    "name": "thủ tục nhập khẩu nước ngọt đóng chai",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-nuoc-ngot-dong-chai/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thep-hop-thep-ong",
+    "name": "thủ tục nhập khẩu thép hộp thép ống",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thep-hop-thep-ong/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-phu-tung-xe-dap-dien",
+    "name": "phụ tùng xe đạp điện",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phu-tung-xe-dap-dien/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "dich-vu-khai-thue-hai-quan-gia",
+    "name": "dịch vụ khai thuê hải quan trọn gói",
+    "url": "https://thutucxuatnhapkhau.com/dich-vu-khai-thue-hai-quan-gia/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-xe-dap-the-thao",
+    "name": "thủ tục nhập khẩu xe đạp thể thao",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-xe-dap-the-thao/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-go",
+    "name": "Thủ tục nhập khẩu gỗ",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-go/",
+    "targetRank": 5,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-quat-tran-dan-dung-2024",
+    "name": "thủ tục nhập khẩu quạt trần",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-quat-tran-dan-dung-2024/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-quan-ao-bao-ho-y-te",
+    "name": "quần áo bảo hộ y tế",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-quan-ao-bao-ho-y-te/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-chup-x-quang",
+    "name": "Thủ tục nhập khẩu máy chụp X-quang",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-chup-x-quang/",
+    "targetRank": 5,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-binh-giu-nhiet-2024",
+    "name": "nhập khẩu bình giữ nhiệt",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-binh-giu-nhiet-2024/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-phan-bon",
+    "name": "Thủ tục nhập khẩu phân bón",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phan-bon/",
+    "targetRank": 5,
+    "cluster": "hoa-chat-son-keo",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-may-massage-mat",
+    "name": "thủ tục nhập khẩu máy massage mắt",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-massage-mat/",
+    "targetRank": 5,
+    "cluster": "may-moc-day-chuyen",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thuoc-bao-ve-thuc-vat",
+    "name": "thủ tục nhập khẩu thuốc bảo vệ thực vật",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thuoc-bao-ve-thuc-vat/",
+    "targetRank": 5,
+    "cluster": "hoa-chat-son-keo",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-bim-tre-em",
+    "name": "thủ tục nhập khẩu bỉm trẻ em",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-bim-tre-em/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-noi-com-dien",
+    "name": "thủ tục nhập khẩu nồi cơm điện",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-noi-com-dien/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-lo-vi-song",
+    "name": "thủ tục nhập khẩu lò vi sóng",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-lo-vi-song/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-loa-thung-ve-viet-nam",
+    "name": "thủ tục nhập khẩu loa thùng",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-loa-thung-ve-viet-nam/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thiet-bi-phat-wifi",
+    "name": "thủ tục nhập khẩu thiết bị phát wifi",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thiet-bi-phat-wifi/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-hoa-lan-tu-trung-quoc",
+    "name": "Thủ tục nhập khẩu hoa lan",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-hoa-lan-tu-trung-quoc/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-banh-keo",
+    "name": "thủ tục nhập khẩu bánh kẹo",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-banh-keo/",
+    "targetRank": 5,
+    "cluster": "hoa-chat-son-keo",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-dong-trung-ha-thao",
+    "name": "đông trùng hạ thảo",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-dong-trung-ha-thao/",
+    "targetRank": 5,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": false
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-den-led-moi-nhat",
+    "name": "nhập khẩu đèn LED",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-den-led-moi-nhat/",
+    "targetRank": 5,
+    "cluster": "dien-pin-nang-luong",
+    "isNew": false
   }
 ];
 
