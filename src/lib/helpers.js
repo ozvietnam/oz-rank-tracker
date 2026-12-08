@@ -1,10 +1,10 @@
 // Pure helpers shared across the UI. No React, no side effects.
-// ADR-0006 + ADR-0007 (2026-12-08, v3.4): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (500 tu khoa / 8 cum, da dong bo 301 Redirect).
+// ADR-0006 + ADR-0007 + OZSource #60 (2026-12-09, v3.5): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (504 tu khoa / 8 cum).
 
 export const TARGET_DOMAIN = 'thutucxuatnhapkhau.com';
 
 export const CLUSTERS = {
-  "all": "Tất Cả (500 từ khóa / 8 cụm)",
+  "all": "Tất Cả (504 từ khóa / 8 cụm)",
   "cap-cuu-hai-quan": "Cấp cứu Hải quan & Dịch vụ trọn gói",
   "may-moc-day-chuyen": "Máy móc, Dây chuyền & Máy cũ (QĐ 18)",
   "dien-pin-nang-luong": "Thiết bị Điện, Pin Lithium & Năng lượng",
@@ -4015,6 +4015,38 @@ export const SEED_KEYWORDS = [
     "targetRank": 5,
     "cluster": "xu-huong-moi-tq",
     "isNew": false
+  },
+  {
+    "slug": "tra-ma-hs-hang-1688-taobao-tmall",
+    "name": "tra mã HS hàng 1688 Taobao",
+    "url": "https://thutucxuatnhapkhau.com/tra-ma-hs-hang-1688-taobao-tmall/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": true
+  },
+  {
+    "slug": "uoc-tinh-thue-nhap-khau-hang-1688-alibaba",
+    "name": "ước tính thuế nhập khẩu hàng 1688",
+    "url": "https://thutucxuatnhapkhau.com/uoc-tinh-thue-nhap-khau-hang-1688-alibaba/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": true
+  },
+  {
+    "slug": "kiem-tra-nhan-hieu-shtt-hang-1688-taobao",
+    "name": "kiểm tra nhãn hiệu SHTT hàng 1688",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-nhan-hieu-shtt-hang-1688-taobao/",
+    "targetRank": 3,
+    "cluster": "xu-huong-moi-tq",
+    "isNew": true
+  },
+  {
+    "slug": "chuyen-tieu-ngach-sang-chinh-ngach-co-vat",
+    "name": "chuyển tiểu ngạch sang chính ngạch",
+    "url": "https://thutucxuatnhapkhau.com/chuyen-tieu-ngach-sang-chinh-ngach-co-vat/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": true
   }
 ];
 
