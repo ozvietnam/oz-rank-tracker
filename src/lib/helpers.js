@@ -1,5 +1,5 @@
 // Pure helpers shared across the UI. No React, no side effects.
-// ADR-0006 (07/12/2026, v3.3): Doc quyen 100% nguon luc SEO/GEO cho thutucxuatnhapkhau.com (500 tu khoa / 8 cum).
+// ADR-0006 + ADR-0007 (2026-12-08, v3.4): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (500 tu khoa / 8 cum, da dong bo 301 Redirect).
 
 export const TARGET_DOMAIN = 'thutucxuatnhapkhau.com';
 
@@ -273,9 +273,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-thang-may-2026",
+    "slug": "thu-tuc-nhap-khau-thang-may-moi-nhat-2024",
     "name": "thủ tục nhập khẩu thang máy",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thang-may-2026/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thang-may-moi-nhat-2024/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -329,9 +329,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-my-pham-trung-quoc",
+    "slug": "thu-tuc-nhap-khau-my-pham",
     "name": "công bố mỹ phẩm nhập khẩu Trung Quốc",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-my-pham-trung-quoc/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-my-pham/",
     "targetRank": 5,
     "cluster": "y-te-my-pham-tpcn",
     "isNew": false
@@ -521,9 +521,9 @@ export const SEED_KEYWORDS = [
     "isNew": true
   },
   {
-    "slug": "thu-tuc-nhap-khau-gach-op-lat-tu-trung-quoc",
+    "slug": "thu-tuc-nhap-khau-gach-op-lat-ve-viet-nam",
     "name": "thủ tục nhập khẩu gạch ốp lát ceramic",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-gach-op-lat-tu-trung-quoc/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-gach-op-lat-ve-viet-nam/",
     "targetRank": 5,
     "cluster": "vlxd-pccc-noi-that",
     "isNew": false
@@ -553,9 +553,9 @@ export const SEED_KEYWORDS = [
     "isNew": true
   },
   {
-    "slug": "thu-tuc-nhap-khau-thiet-bi-ve-sinh-trung-quoc",
+    "slug": "thu-tuc-nhap-khau-thiet-bi-ve-sinh-2024",
     "name": "thủ tục nhập khẩu thiết bị vệ sinh sứ",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thiet-bi-ve-sinh-trung-quoc/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thiet-bi-ve-sinh-2024/",
     "targetRank": 5,
     "cluster": "vlxd-pccc-noi-that",
     "isNew": false
@@ -1025,9 +1025,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-bot-mi-moi-nhat-2026-2",
+    "slug": "thu-tuc-nhap-khau-bot-mi-moi-nhat-2026",
     "name": "thủ tục nhập khẩu bột mì",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-bot-mi-moi-nhat-2026-2/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-bot-mi-moi-nhat-2026/",
     "targetRank": 5,
     "cluster": "y-te-my-pham-tpcn",
     "isNew": false
@@ -1169,9 +1169,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-may-phat-dien",
+    "slug": "thu-tuc-nhap-khau-may-phat-dien-trung-quoc",
     "name": "thủ tục nhập khẩu máy phát điện",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-phat-dien/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-phat-dien-trung-quoc/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -1249,9 +1249,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-giay-dep-tu-trung-quoc",
+    "slug": "thu-tuc-nhap-khau-giay-dep-trung-quoc-2026",
     "name": "thủ tục nhập khẩu giày dép từ Trung Quốc",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-giay-dep-tu-trung-quoc/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-giay-dep-trung-quoc-2026/",
     "targetRank": 5,
     "cluster": "xu-huong-moi-tq",
     "isNew": false
@@ -1273,9 +1273,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-pin-lithium-trung-quoc",
+    "slug": "thu-tuc-nhap-khau-pin-lithium-tu-trung-quoc",
     "name": "thủ tục nhập khẩu pin lithium Trung Quốc",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-pin-lithium-trung-quoc/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-pin-lithium-tu-trung-quoc/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -1553,17 +1553,17 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-noi-com-dien",
+    "slug": "thu-tuc-nhap-khau-noi-com-dien-trung-quoc",
     "name": "thủ tục nhập khẩu nồi cơm điện",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-noi-com-dien/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-noi-com-dien-trung-quoc/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-lo-vi-song",
+    "slug": "thu-tuc-nhap-khau-lo-vi-song-trung-quoc",
     "name": "thủ tục nhập khẩu lò vi sóng",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-lo-vi-song/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-lo-vi-song-trung-quoc/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -1681,9 +1681,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-pin-lithium-ve-viet-nam",
+    "slug": "thu-tuc-nhap-khau-pin-lithium-tu-trung-quoc",
     "name": "thủ tục nhập khẩu pin lithium",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-pin-lithium-ve-viet-nam/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-pin-lithium-tu-trung-quoc/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -1857,9 +1857,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-may-loc-nuoc",
+    "slug": "thu-tuc-nhap-khau-may-loc-nuoc-trung-quoc",
     "name": "thủ tục nhập khẩu máy lọc nước",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-loc-nuoc/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-loc-nuoc-trung-quoc/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -1913,9 +1913,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-may-bien-ap",
+    "slug": "thu-tuc-nhap-khau-may-bien-ap-trung-quoc-2026",
     "name": "thủ tục nhập khẩu máy biến áp",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-bien-ap/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-may-bien-ap-trung-quoc-2026/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -2041,9 +2041,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-gang-tay-y-te-2023",
+    "slug": "thu-tuc-nhap-khau-gang-tay-y-te",
     "name": "găng tay y tế",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-gang-tay-y-te-2023/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-gang-tay-y-te/",
     "targetRank": 5,
     "cluster": "y-te-my-pham-tpcn",
     "isNew": false
@@ -2121,9 +2121,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-xe-dap-dien",
+    "slug": "thu-tuc-nhap-khau-xe-dap-dien-trung-quoc",
     "name": "xe đạp điện",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-xe-dap-dien/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-xe-dap-dien-trung-quoc/",
     "targetRank": 5,
     "cluster": "dien-pin-nang-luong",
     "isNew": false
@@ -2329,9 +2329,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-phu-tung-o-to-2021",
+    "slug": "thu-tuc-nhap-khau-phu-tung-o-to-tu-trung-quoc",
     "name": "phụ tùng",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phu-tung-o-to-2021/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-phu-tung-o-to-tu-trung-quoc/",
     "targetRank": 5,
     "cluster": "may-moc-day-chuyen",
     "isNew": false
@@ -2433,9 +2433,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "thu-tuc-nhap-khau-do-choi-tre-em",
+    "slug": "thu-tuc-nhap-khau-do-choi-tre-em-trung-quoc-2026",
     "name": "nhập khẩu đồ chơi trẻ em",
-    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-do-choi-tre-em/",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-do-choi-tre-em-trung-quoc-2026/",
     "targetRank": 5,
     "cluster": "xu-huong-moi-tq",
     "isNew": false
@@ -2801,9 +2801,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "uy-thac-nhap-khau",
+    "slug": "dich-vu-uy-thac-nhap-khau-trung-quoc-tron-goi",
     "name": "ủy thác nhập khẩu",
-    "url": "https://thutucxuatnhapkhau.com/uy-thac-nhap-khau/",
+    "url": "https://thutucxuatnhapkhau.com/dich-vu-uy-thac-nhap-khau-trung-quoc-tron-goi/",
     "targetRank": 3,
     "cluster": "cap-cuu-hai-quan",
     "isNew": false
@@ -2913,9 +2913,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "uy-thac-nhap-khau-trung-quoc",
+    "slug": "dich-vu-uy-thac-nhap-khau-trung-quoc-tron-goi",
     "name": "ủy thác nhập khẩu Trung Quốc",
-    "url": "https://thutucxuatnhapkhau.com/uy-thac-nhap-khau-trung-quoc/",
+    "url": "https://thutucxuatnhapkhau.com/dich-vu-uy-thac-nhap-khau-trung-quoc-tron-goi/",
     "targetRank": 3,
     "cluster": "cap-cuu-hai-quan",
     "isNew": false
@@ -3961,9 +3961,9 @@ export const SEED_KEYWORDS = [
     "isNew": false
   },
   {
-    "slug": "1117-2",
+    "slug": "thong-tu-11-2020-tt-btttt",
     "name": "Thông tư 11/",
-    "url": "https://thutucxuatnhapkhau.com/1117-2/",
+    "url": "https://thutucxuatnhapkhau.com/thong-tu-11-2020-tt-btttt/",
     "targetRank": 5,
     "cluster": "xu-huong-moi-tq",
     "isNew": false
