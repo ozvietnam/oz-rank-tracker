@@ -1,10 +1,10 @@
 // Pure helpers shared across the UI. No React, no side effects.
-// ADR-0006 + ADR-0007 + OZSource #60 (2026-12-09, v3.5): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (504 tu khoa / 8 cum).
+// ADR-0006 + ADR-0007 + OZSource #60 + Legal 2027 Wave (2026-12-14, v3.6): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (508 tu khoa / 8 cum).
 
 export const TARGET_DOMAIN = 'thutucxuatnhapkhau.com';
 
 export const CLUSTERS = {
-  "all": "Tất Cả (504 từ khóa / 8 cụm)",
+  "all": "Tất Cả (508 từ khóa / 8 cụm)",
   "cap-cuu-hai-quan": "Cấp cứu Hải quan & Dịch vụ trọn gói",
   "may-moc-day-chuyen": "Máy móc, Dây chuyền & Máy cũ (QĐ 18)",
   "dien-pin-nang-luong": "Thiết bị Điện, Pin Lithium & Năng lượng",
@@ -4046,6 +4046,38 @@ export const SEED_KEYWORDS = [
     "url": "https://thutucxuatnhapkhau.com/chuyen-tieu-ngach-sang-chinh-ngach-co-vat/",
     "targetRank": 3,
     "cluster": "cap-cuu-hai-quan",
+    "isNew": true
+  },
+  {
+    "slug": "kiem-tra-xuat-xu-co-sau-thong-quan-1828-qd-chq",
+    "name": "kiểm tra xuất xứ hàng hóa sau thông quan",
+    "url": "https://thutucxuatnhapkhau.com/kiem-tra-xuat-xu-co-sau-thong-quan-1828-qd-chq/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": true
+  },
+  {
+    "slug": "giay-phep-xuat-nhap-khau-bo-cong-thuong-2027",
+    "name": "giấy phép xuất nhập khẩu Bộ Công Thương",
+    "url": "https://thutucxuatnhapkhau.com/giay-phep-xuat-nhap-khau-bo-cong-thuong-2027/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": true
+  },
+  {
+    "slug": "an-toan-thuc-pham-va-tien-chat-y-te-bo-y-te-2027",
+    "name": "an toàn thực phẩm và tiền chất y tế",
+    "url": "https://thutucxuatnhapkhau.com/an-toan-thuc-pham-va-tien-chat-y-te-bo-y-te-2027/",
+    "targetRank": 3,
+    "cluster": "y-te-my-pham-tpcn",
+    "isNew": true
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-giong-cay-trong-thuy-san-2027",
+    "name": "thủ tục nhập khẩu giống cây trồng",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-giong-cay-trong-thuy-san-2027/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
     "isNew": true
   }
 ];
