@@ -1,10 +1,10 @@
 // Pure helpers shared across the UI. No React, no side effects.
-// ADR-0006 + ADR-0007 + OZSource #60 + Legal 2027 Wave (2026-12-14, v3.6): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (508 tu khoa / 8 cum).
+// ADR-0006 + ADR-0007 + OZSource #60 + Legal 2027 Wave 1-2 (2026-12-25, v3.7): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (512 tu khoa / 8 cum).
 
 export const TARGET_DOMAIN = 'thutucxuatnhapkhau.com';
 
 export const CLUSTERS = {
-  "all": "Tất Cả (508 từ khóa / 8 cụm)",
+  "all": "Tất Cả (512 từ khóa / 8 cụm)",
   "cap-cuu-hai-quan": "Cấp cứu Hải quan & Dịch vụ trọn gói",
   "may-moc-day-chuyen": "Máy móc, Dây chuyền & Máy cũ (QĐ 18)",
   "dien-pin-nang-luong": "Thiết bị Điện, Pin Lithium & Năng lượng",
@@ -4078,6 +4078,38 @@ export const SEED_KEYWORDS = [
     "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-giong-cay-trong-thuy-san-2027/",
     "targetRank": 3,
     "cluster": "chinh-sach-moi-2027",
+    "isNew": true
+  },
+  {
+    "slug": "kho-bai-hai-quan-va-qua-canh-acts-2027",
+    "name": "kho bãi hải quan và quá cảnh",
+    "url": "https://thutucxuatnhapkhau.com/kho-bai-hai-quan-va-qua-canh-acts-2027/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": true
+  },
+  {
+    "slug": "hang-hoa-luong-dung-bo-xay-dung-qcvn-2027",
+    "name": "hàng hóa lưỡng dụng Bộ Xây dựng",
+    "url": "https://thutucxuatnhapkhau.com/hang-hoa-luong-dung-bo-xay-dung-qcvn-2027/",
+    "targetRank": 3,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": true
+  },
+  {
+    "slug": "ho-so-lam-san-nhap-khau-go-vntlas-2027",
+    "name": "hồ sơ lâm sản nhập khẩu gỗ",
+    "url": "https://thutucxuatnhapkhau.com/ho-so-lam-san-nhap-khau-go-vntlas-2027/",
+    "targetRank": 3,
+    "cluster": "vlxd-pccc-noi-that",
+    "isNew": true
+  },
+  {
+    "slug": "thu-tuc-nhap-khau-thuoc-thu-y-duoc-pham-2027",
+    "name": "thủ tục nhập khẩu thuốc thú y",
+    "url": "https://thutucxuatnhapkhau.com/thu-tuc-nhap-khau-thuoc-thu-y-duoc-pham-2027/",
+    "targetRank": 3,
+    "cluster": "y-te-my-pham-tpcn",
     "isNew": true
   }
 ];
