@@ -1,10 +1,10 @@
 // Pure helpers shared across the UI. No React, no side effects.
-// ADR-0006 + ADR-0007 + OZSource #60 + Legal 2027 Wave 1-2 (2026-12-25, v3.7): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (512 tu khoa / 8 cum).
+// ADR-0006 + ADR-0007 + OZSource #60 + Legal 2027 Wave 1-3 (2026-12-27, v3.8): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (516 tu khoa / 8 cum).
 
 export const TARGET_DOMAIN = 'thutucxuatnhapkhau.com';
 
 export const CLUSTERS = {
-  "all": "Tất Cả (512 từ khóa / 8 cụm)",
+  "all": "Tất Cả (516 từ khóa / 8 cụm)",
   "cap-cuu-hai-quan": "Cấp cứu Hải quan & Dịch vụ trọn gói",
   "may-moc-day-chuyen": "Máy móc, Dây chuyền & Máy cũ (QĐ 18)",
   "dien-pin-nang-luong": "Thiết bị Điện, Pin Lithium & Năng lượng",
@@ -4111,6 +4111,38 @@ export const SEED_KEYWORDS = [
     "targetRank": 3,
     "cluster": "y-te-my-pham-tpcn",
     "isNew": true
+  },
+  {
+    "slug": "uu-dai-thue-linh-kien-xe-dien-nhom-9853-2027",
+    "name": "ưu đãi thuế linh kiện xe điện",
+    "url": "https://thutucxuatnhapkhau.com/uu-dai-thue-linh-kien-xe-dien-nhom-9853-2027/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": true
+  },
+  {
+    "slug": "xu-phat-hang-nhap-lau-hang-gia-444-2026-nd-cp",
+    "name": "xử phạt hàng nhập lậu hàng giả",
+    "url": "https://thutucxuatnhapkhau.com/xu-phat-hang-nhap-lau-hang-gia-444-2026-nd-cp/",
+    "targetRank": 3,
+    "cluster": "cap-cuu-hai-quan",
+    "isNew": true
+  },
+  {
+    "slug": "nhap-khau-san-pham-cong-nghe-so-cu-71-2026",
+    "name": "nhập khẩu sản phẩm công nghệ số cũ",
+    "url": "https://thutucxuatnhapkhau.com/nhap-khau-san-pham-cong-nghe-so-cu-71-2026/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
+    "isNew": true
+  },
+  {
+    "slug": "khai-bao-hoa-chat-1377-ma-cas-va-vlxd-2027",
+    "name": "khai báo hóa chất nhập khẩu 2027",
+    "url": "https://thutucxuatnhapkhau.com/khai-bao-hoa-chat-1377-ma-cas-va-vlxd-2027/",
+    "targetRank": 3,
+    "cluster": "hoa-chat-son-keo",
+    "isNew": true
   }
 ];
 
@@ -4171,4 +4203,87 @@ export function migrate(raw) {
     cluster: (item.cluster && CLUSTERS[item.cluster]) ? item.cluster : 'cap-cuu-hai-quan',
     history: Array.isArray(item.history) ? item.history : [],
   }));
+}
+
+export function normKey(s) {
+  return String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function extractSlugFromUrl(url) {
+  const m = String(url || '').trim().match(/thutucxuatnhapkhau\.com\/([^/?#]+)/i);
+  return m ? m[1].toLowerCase().replace(/\/+$/, '') : '';
+}
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === ',' && !inQ) {
+      out.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function parseNum(raw) {
+  const s = String(raw || '').replace(/%/g, '').replace(/\s+/g, '').trim();
+  if (!s) return 0;
+  let cleaned = s;
+  if (s.includes('.') && s.includes(',')) {
+    // VI format (1.234,5) vs EN format (1,234.5)
+    cleaned = s.lastIndexOf(',') > s.lastIndexOf('.')
+      ? s.replace(/\./g, '').replace(',', '.')
+      : s.replace(/,/g, '');
+  } else if (s.includes('.')) {
+    // VI thousand separator (1.234, 12.345, 2.500) vs EN decimal (8.2)
+    cleaned = /^-?\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, '') : s;
+  } else if (s.includes(',')) {
+    // EN thousand separator (1,234, 12,345) vs VI decimal (6,4)
+    cleaned = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
+  }
+  const n = parseFloat(cleaned);
+  return Number.isFinite(n) ? n : 0;
+}
+
+// Parse Google Search Console Queries.csv or Pages.csv (EN or VI headers).
+export function parseGscCsv(csvText) {
+  const lines = String(csvText || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+  if (lines.length < 2) return [];
+  const header = parseCsvLine(lines[0]).map((h) => normKey(h));
+  const idxKey = header.findIndex((h) => /(top queries|query|truy van|top pages|page|trang)/.test(h));
+  const idxClicks = header.findIndex((h) => /(clicks|luot nhap)/.test(h));
+  const idxImpr = header.findIndex((h) => /(impressions|luot hien thi)/.test(h));
+  const idxPos = header.findIndex((h) => /(position|vi tri)/.test(h));
+  if (idxKey < 0 || idxClicks < 0 || idxImpr < 0) return [];
+  const isPage = /(page|trang)/.test(header[idxKey]);
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = parseCsvLine(lines[i]);
+    const key = (cols[idxKey] || '').trim();
+    if (!key) continue;
+    rows.push({
+      mode: isPage ? 'page' : 'query',
+      key,
+      slug: isPage ? extractSlugFromUrl(key) : '',
+      norm: normKey(key),
+      clicks: Math.round(parseNum(cols[idxClicks])),
+      impressions: Math.round(parseNum(cols[idxImpr])),
+      position: idxPos >= 0 ? parseNum(cols[idxPos]) : 0,
+    });
+  }
+  return rows;
 }

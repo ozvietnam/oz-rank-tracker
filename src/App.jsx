@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   SEED_KEYWORDS, CLUSTERS, makeSeedItem, getBadge, getTrend, pct,
-  pushHistory, migrate, newId,
+  pushHistory, migrate, newId, normKey, extractSlugFromUrl, parseGscCsv,
 } from './lib/helpers.js';
 import * as api from './lib/api.js';
 import Sparkline from './components/Sparkline.jsx';
@@ -26,6 +26,7 @@ export default function App() {
   const [checking, setChecking] = useState(new Set());
   const [checkAllRunning, setCheckAllRunning] = useState(false);
   const cancelRef = useRef(false);
+  const csvInputRef = useRef(null);
   const [form, setForm] = useState({ name: '', url: '', rank: '', target: '' });
 
   // Cloud sync state
@@ -162,6 +163,56 @@ export default function App() {
     }
   }
 
+  function importGscCsv(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const rows = parseGscCsv(String(reader.result || ''));
+        if (!rows.length) {
+          showAlertFn('warning', 'Khong doc duoc cot GSC (can Queries.csv hoac Pages.csv co Clicks/Impressions).');
+          return;
+        }
+        const byQuery = new Map();
+        const bySlug = new Map();
+        for (const r of rows) {
+          if (r.mode === 'page' && r.slug) {
+            const cur = bySlug.get(r.slug);
+            if (!cur || r.impressions > cur.impressions) bySlug.set(r.slug, r);
+          } else if (r.norm) {
+            const cur = byQuery.get(r.norm);
+            if (!cur || r.impressions > cur.impressions) byQuery.set(r.norm, r);
+          }
+        }
+        let matched = 0;
+        const today = new Date().toLocaleDateString('vi-VN');
+        const next = keywords.map((k) => {
+          const slug = (k.slug || extractSlugFromUrl(k.url) || '').toLowerCase();
+          const hit = (slug && bySlug.get(slug)) || byQuery.get(normKey(k.name));
+          if (!hit) return k;
+          matched++;
+          const newRank = hit.position > 0 ? Math.max(1, Math.round(hit.position)) : k.currentRank;
+          return {
+            ...k,
+            prevRank: (newRank > 0 && newRank !== k.currentRank) ? (k.currentRank || null) : k.prevRank,
+            currentRank: newRank,
+            clicks: hit.clicks,
+            impressions: hit.impressions,
+            history: newRank > 0 ? pushHistory(k.history, newRank) : k.history,
+            updatedAt: today,
+          };
+        });
+        commit(next);
+        showAlertFn('success', 'Nhap CSV GSC thanh cong: khop ' + matched + '/' + rows.length + ' dong du lieu.');
+      } catch (err) {
+        showAlertFn('error', 'Loi doc CSV GSC: ' + err.message);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  }
+
   function seedAll() {
     commit((prev) => {
       const ex = new Set(prev.map((k) => k.slug).filter(Boolean));
@@ -219,7 +270,12 @@ export default function App() {
     a.click();
   }
 
-  const filtered = useMemo(() => activeTab === 'all' ? keywords : keywords.filter((k) => k.cluster === activeTab), [keywords, activeTab]);
+  const filtered = useMemo(() => {
+    if (activeTab === 'all') return keywords;
+    if (activeTab === 'strike-zone') return keywords.filter((k) => k.currentRank >= 4 && k.currentRank <= 15);
+    return keywords.filter((k) => k.cluster === activeTab);
+  }, [keywords, activeTab]);
+  const strikeCount = useMemo(() => keywords.filter((k) => k.currentRank >= 4 && k.currentRank <= 15).length, [keywords]);
   const m = useMemo(() => ({
     total: keywords.length,
     top3: keywords.filter((k) => k.currentRank > 0 && k.currentRank <= 3).length,
@@ -239,8 +295,8 @@ export default function App() {
     <div className="container">
       <div className="navbar">
         <div className="navbar-left">
-          <h1>OZ Rank Tracker v3.0</h1>
-          <p>thutucxuatnhapkhau.com | Auto check rank Google qua SerpAPI (server-side) | {remLabel}/{serpTotal} req con lai</p>
+          <h1>OZ Rank Tracker v3.8</h1>
+          <p>thutucxuatnhapkhau.com (516 từ khóa / 8 cụm) | SerpAPI + Nhập CSV GSC | {remLabel}/{serpTotal} req con lai</p>
         </div>
         <div className="navbar-right">
           <span className={'sync-pill ' + (cloud.enabled ? 'sync-cloud' : 'sync-local')}>
@@ -251,6 +307,8 @@ export default function App() {
             {checkAllRunning ? 'Dung Check' : 'Check All'}
           </button>
           <button className="btn btn-white" onClick={syncGSC}>Sync GSC</button>
+          <input ref={csvInputRef} type="file" accept=".csv,text/csv" style={{ display: 'none' }} onChange={importGscCsv} />
+          <button className="btn btn-white" onClick={() => csvInputRef.current && csvInputRef.current.click()}>Nhập CSV GSC</button>
           <button className="btn btn-white" onClick={() => setShowAdd((v) => !v)}>{showAdd ? 'Dong' : '+ Them'}</button>
           <button className="btn btn-white" onClick={exportCSV}>CSV</button>
           <button className="btn btn-white" onClick={() => setShowSerp((v) => !v)}>SerpAPI</button>
@@ -329,11 +387,14 @@ export default function App() {
             {label} ({key === 'all' ? keywords.length : keywords.filter((k) => k.cluster === key).length})
           </button>
         ))}
+        <button className={'tab ' + (activeTab === 'strike-zone' ? 'active' : '')} onClick={() => setActiveTab('strike-zone')}>
+          🔥 Vùng Đánh Top 1 (Hạng 4–15) ({strikeCount})
+        </button>
       </div>
 
       <div className="table-section">
         <div className="table-header">
-          <h2>{CLUSTERS[activeTab]} — {filtered.length} tu khoa</h2>
+          <h2>{activeTab === 'strike-zone' ? '🔥 Vùng Đánh Top 1 (Hạng 4–15)' : CLUSTERS[activeTab]} — {filtered.length} tu khoa</h2>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <span style={{ fontSize: '12px', color: '#95a5a6' }}>SerpAPI: {remLabel} req con</span>
             <button className="btn btn-check btn-sm" disabled={acct.configured && serpRem < 1}
@@ -407,7 +468,7 @@ export default function App() {
       <div className="footer">
         <p>Du lieu luu localStorage (offline cache){cloud.enabled ? ' + dong bo cloud Supabase (da thiet bi)' : ''}.</p>
         <p>Rank check qua SerpAPI server-side (Google Vietnam){acct.configured ? ' — ' + serpRem + '/' + serpTotal + ' request con lai' : ' — chua cau hinh key'}.</p>
-        <p>OZ Rank Tracker v3.0 — thutucxuatnhapkhau.com</p>
+        <p>OZ Rank Tracker v3.8 — thutucxuatnhapkhau.com (516 từ khóa / 8 cụm)</p>
       </div>
     </div>
   );

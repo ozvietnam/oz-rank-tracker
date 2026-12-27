@@ -1,6 +1,6 @@
-# OZ Rank Tracker v3.0
+# OZ Rank Tracker v3.8
 
-**Độc quyền theo dõi từ khóa `SEO` cho `thutucxuatnhapkhau.com` (Chốt chiến lược CEO `07/12/2026`)**
+**Độc quyền theo dõi `516` từ khóa / `8` cụm `SEO` cho `thutucxuatnhapkhau.com` (Cập nhật `27/12/2026`, `ADR-0006` + `ADR-0007`)**
 
 > **Ranh giới tài nguyên bắt buộc:** `100%` hạn mức quét `SerpAPI` và bảng từ khóa trong `oz-rank-tracker` (`TARGET_DOMAIN = 'thutucxuatnhapkhau.com'`) chỉ phục vụ mũi nhọn `SEO`/`GEO` **`thutucxuatnhapkhau.com`**. **KHÔNG nạp từ khóa của `uythacnhapkhau.com`** (trang `uythacnhapkhau.com` tập trung trình diễn Công nghệ & Hệ thống Phần mềm Ủy thác, không đua từ khóa SEO đại trà).
 
@@ -26,7 +26,7 @@ co dong bo cloud, lich su rank, auto-check theo lich va canh bao Telegram.
 - Metrics: Top 3, Top 10, CTR TB, Clicks, Leads, Conv%.
 - **Dong bo cloud** (Supabase) — khong mat data khi doi may/trinh duyet.
 - **Cron tu dong** check rank hang ngay + **canh bao Telegram** khi rank tut/len Top.
-- **Sync GSC**: tu dong dien Clicks/Impressions tu Search Console.
+- **Sync GSC & Nhập CSV GSC (0 cần khóa máy chủ):** đồng bộ trực tiếp qua Search Console API hoặc bấm **Nhập CSV GSC** để nạp ngay tệp `Queries.csv` / `Pages.csv` xuất từ Google Search Console (tiếng Việt & tiếng Anh), tự động lọc nhanh tab **🔥 Vùng Đánh Top 1 (Hạng 4–15)**.
 - Export CSV.
 
 ## Chay local
