@@ -1,10 +1,10 @@
 // Pure helpers shared across the UI. No React, no side effects.
-// ADR-0006 + ADR-0007 + OZSource #60 + Legal 2027 Wave 1-3 (2026-12-27, v3.8): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (516 tu khoa / 8 cum).
+// ADR-0006 + ADR-0007 + OZSource #60 + Legal 2027 Wave 1-3 + 46/2026/QH16 (2026-12-28, v3.9): Doc quyen 100% SEO/GEO cho thutucxuatnhapkhau.com (517 tu khoa / 8 cum).
 
 export const TARGET_DOMAIN = 'thutucxuatnhapkhau.com';
 
 export const CLUSTERS = {
-  "all": "Tất Cả (516 từ khóa / 8 cụm)",
+  "all": "Tất Cả (517 từ khóa / 8 cụm)",
   "cap-cuu-hai-quan": "Cấp cứu Hải quan & Dịch vụ trọn gói",
   "may-moc-day-chuyen": "Máy móc, Dây chuyền & Máy cũ (QĐ 18)",
   "dien-pin-nang-luong": "Thiết bị Điện, Pin Lithium & Năng lượng",
@@ -4142,6 +4142,14 @@ export const SEED_KEYWORDS = [
     "url": "https://thutucxuatnhapkhau.com/khai-bao-hoa-chat-1377-ma-cas-va-vlxd-2027/",
     "targetRank": 3,
     "cluster": "hoa-chat-son-keo",
+    "isNew": true
+  },
+  {
+    "slug": "cap-nhat-46-2026-qh16-xuat-nhap-khau",
+    "name": "46/2026/QH16",
+    "url": "https://thutucxuatnhapkhau.com/cap-nhat-46-2026-qh16-xuat-nhap-khau/",
+    "targetRank": 3,
+    "cluster": "chinh-sach-moi-2027",
     "isNew": true
   }
 ];

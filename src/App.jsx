@@ -295,8 +295,8 @@ export default function App() {
     <div className="container">
       <div className="navbar">
         <div className="navbar-left">
-          <h1>OZ Rank Tracker v3.8</h1>
-          <p>thutucxuatnhapkhau.com (516 từ khóa / 8 cụm) | SerpAPI + Nhập CSV GSC | {remLabel}/{serpTotal} req con lai</p>
+          <h1>OZ Rank Tracker v3.9</h1>
+          <p>thutucxuatnhapkhau.com (517 từ khóa / 8 cụm) | SerpAPI + Nhập CSV GSC | {remLabel}/{serpTotal} req con lai</p>
         </div>
         <div className="navbar-right">
           <span className={'sync-pill ' + (cloud.enabled ? 'sync-cloud' : 'sync-local')}>
@@ -468,7 +468,7 @@ export default function App() {
       <div className="footer">
         <p>Du lieu luu localStorage (offline cache){cloud.enabled ? ' + dong bo cloud Supabase (da thiet bi)' : ''}.</p>
         <p>Rank check qua SerpAPI server-side (Google Vietnam){acct.configured ? ' — ' + serpRem + '/' + serpTotal + ' request con lai' : ' — chua cau hinh key'}.</p>
-        <p>OZ Rank Tracker v3.8 — thutucxuatnhapkhau.com (516 từ khóa / 8 cụm)</p>
+        <p>OZ Rank Tracker v3.9 — thutucxuatnhapkhau.com (517 từ khóa / 8 cụm)</p>
       </div>
     </div>
   );

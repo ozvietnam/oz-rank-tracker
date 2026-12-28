@@ -1,6 +1,6 @@
-# OZ Rank Tracker v3.8
+# OZ Rank Tracker v3.9
 
-**Độc quyền theo dõi `516` từ khóa / `8` cụm `SEO` cho `thutucxuatnhapkhau.com` (Cập nhật `27/12/2026`, `ADR-0006` + `ADR-0007`)**
+**Độc quyền theo dõi `517` từ khóa / `8` cụm `SEO` cho `thutucxuatnhapkhau.com` (Cập nhật `28/12/2026`, `ADR-0006` + `ADR-0007`)**
 
 > **Ranh giới tài nguyên bắt buộc:** `100%` hạn mức quét `SerpAPI` và bảng từ khóa trong `oz-rank-tracker` (`TARGET_DOMAIN = 'thutucxuatnhapkhau.com'`) chỉ phục vụ mũi nhọn `SEO`/`GEO` **`thutucxuatnhapkhau.com`**. **KHÔNG nạp từ khóa của `uythacnhapkhau.com`** (trang `uythacnhapkhau.com` tập trung trình diễn Công nghệ & Hệ thống Phần mềm Ủy thác, không đua từ khóa SEO đại trà).
 
